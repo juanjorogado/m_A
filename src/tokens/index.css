@@ -1,69 +1,70 @@
 /* ═══════════════════════════════════════════════════════════
    Design Tokens — Meditaciones de Marco Aurelio
    Single source of truth for every visual value in the UI.
+   Palette + layout derived from the Penpot design (file: marcoaurelio).
    ═══════════════════════════════════════════════════════════ */
 
 :root {
 
-  /* ── Primitive palette ── */
-  --color-gray-50:  #edeeee;
-  --color-gray-100: #e4e7f1;
-  --color-gray-200: #d6dae3;
-  --color-gray-300: #d5d7dc;
-  --color-gray-600: #444648;
-  --color-gray-700: #394453;
-  --color-gray-800: #151819;
-  --color-gray-900: #1D2530;
+  /* ── Primitive palette (from Penpot) ── */
+  --color-periwinkle:  #d5e2f8; /* page background */
+  --color-ink:         #0b0e2d; /* near-black navy — text & illustration */
+  --color-ink-soft:    #2e3250; /* softened navy — secondary text */
+  --color-accent:      #0e03eb; /* vivid blue — references / links */
+  --color-white:       #ffffff;
 
   /* ── Semantic: background ── */
-  --color-bg-canvas:       var(--color-gray-900); /* #1D2530 */
-  --color-bg-surface:      var(--color-gray-100); /* #e4e7f1 — sheet default */
-  --color-bg-surface-alt:  var(--color-gray-50);  /* #edeeee — sheet expanded */
-  --color-bg-muted:        var(--color-gray-200); /* #d6dae3 — dividers */
-  --color-bg-main:         var(--color-gray-300); /* #d5d7dc — shell expanded */
+  --color-bg-canvas:       var(--color-periwinkle);
+  --color-bg-surface:      var(--color-periwinkle);
+  --color-bg-surface-alt:  var(--color-periwinkle);
+  --color-bg-muted:        var(--color-ink-soft);
+  --color-bg-main:         var(--color-periwinkle);
 
   /* ── Semantic: text ── */
-  --color-text-primary:    var(--color-gray-800); /* #151819 — detail body */
-  --color-text-secondary:  var(--color-gray-600); /* #444648 — meta / footer */
-  --color-text-on-surface: var(--color-gray-600); /* #444648 — text over surface */
-  --color-text-monogram:   var(--color-gray-700); /* #394453 — background monogram */
+  --color-text-primary:    var(--color-ink);
+  --color-text-secondary:  var(--color-ink);
+  --color-text-on-surface: var(--color-ink);
+  --color-text-monogram:   var(--color-ink-soft);
+  --color-text-accent:     var(--color-accent);
 
   /* ── Semantic: border ── */
-  --color-border-default:  var(--color-gray-200); /* #d6dae3 */
-  --color-border-subtle:   var(--color-gray-200); /* #d6dae3 */
+  --color-border-default:  var(--color-ink);
+  --color-border-subtle:   var(--color-ink-soft);
 
   /* ── Semantic: focus ── */
-  --color-focus-ring:      rgba(68, 70, 72, 0.8);
+  --color-focus-ring:      rgba(14, 3, 235, 0.6);
 
   /* ── Typography ── */
-  --font-family-heading: 'Cinzel', 'Times New Roman', serif;
-  --font-family-body:    'sourcesanspro', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-family-mono:    'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', 'Courier New', monospace;
+  /* Hand-drawn display/body font used throughout the Penpot design. */
+  --font-family-hand:    'Patrick Hand', 'Comic Sans MS', 'Segoe Print', cursive;
+  --font-family-heading: var(--font-family-hand);
+  --font-family-body:    var(--font-family-hand);
+  --font-family-mono:    'SF Mono', 'Fira Code', 'Roboto Mono', monospace;
 
   /* Font sizes — type scale (rem) */
-  --font-size-xs:   0.75rem;   /* 12px */
-  --font-size-sm:   0.875rem;  /* 14px */
-  --font-size-base: 1rem;      /* 16px */
-  --font-size-md:   1.0625rem; /* 17px */
-  --font-size-lg:   1.125rem;  /* 18px */
-  --font-size-xl:   2rem;      /* 32px */
-  --font-size-2xl:  2.25rem;   /* 36px — monogram */
+  --font-size-xs:   0.8125rem; /* 13px */
+  --font-size-sm:   0.9375rem; /* 15px */
+  --font-size-base: 1.0625rem; /* 17px */
+  --font-size-md:   1.1875rem; /* 19px */
+  --font-size-lg:   1.25rem;   /* 20px */
+  --font-size-xl:   1.75rem;   /* 28px — quote */
+  --font-size-2xl:  2.25rem;   /* 36px */
 
   /* Font weights */
-  --font-weight-light:    300;
+  --font-weight-light:    400;
   --font-weight-regular:  400;
-  --font-weight-medium:   500;
+  --font-weight-medium:   400;
 
   /* Line heights */
   --line-height-tight:   1.2;
-  --line-height-normal:  1.4;
-  --line-height-relaxed: 1.85;
+  --line-height-normal:  1.45;
+  --line-height-relaxed: 1.7;
 
   /* Letter spacing */
   --letter-spacing-tight:  -0.01em;
   --letter-spacing-normal:  0;
-  --letter-spacing-wide:    0.02em;
-  --letter-spacing-wider:   0.04em;
+  --letter-spacing-wide:    0.01em;
+  --letter-spacing-wider:   0.02em;
 
   /* ── Spacing (4px grid) ── */
   --space-0:   0;
@@ -90,17 +91,17 @@
   --radius-full: 9999px;
 
   /* ── Shadows & Elevation ── */
-  --shadow-sheet:     0 -16px 40px rgba(0, 0, 0, 0.08);
+  --shadow-sheet:          0 0 0 rgba(0, 0, 0, 0);
   --shadow-sheet-expanded: 0 0 0 rgba(0, 0, 0, 0);
-  --shadow-inset-light:    0 2px 12px rgba(255, 255, 255, 0.25) inset;
-  --shadow-inset-soft:     0 2px 12px rgba(255, 255, 255, 0.18) inset;
+  --shadow-inset-light:    0 0 0 rgba(0, 0, 0, 0);
+  --shadow-inset-soft:     0 0 0 rgba(0, 0, 0, 0);
 
   /* ── Motion ── */
   --duration-fast:    150ms;
   --duration-normal:  300ms;
   --duration-slow:    520ms;
-  --duration-slower:  780ms;
-  --duration-longest: 950ms;
+  --duration-slower:  640ms;
+  --duration-longest: 800ms;
 
   --ease-default:  cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in:       cubic-bezier(0.4, 0, 1, 1);
@@ -108,7 +109,7 @@
   --ease-in-out:   ease;
 
   /* ── Layout ── */
-  --content-max-width: 366px;
+  --content-max-width: 420px;
   --content-padding:   var(--space-6);
-  --sheet-collapsed-height: 472px;
+  --screen-side-pad:   var(--space-6);
 }

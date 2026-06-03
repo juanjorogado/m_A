@@ -2,15 +2,8 @@
 @import './tokens/index.css';
 
 /* ── Global reset ── */
-@font-face {
-  font-family: 'sourcesanspro';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url(https://design.penpot.app/fonts/sourcesanspro-light.woff) format('woff');
-}
-
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap');
+/* Hand-drawn font used across the Penpot design. */
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
 
 html, body {
   margin: 0;
@@ -26,6 +19,13 @@ html, body {
 
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 body {
