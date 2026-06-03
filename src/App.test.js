@@ -20,6 +20,11 @@ jest.mock('./data/meditations', () => ({
         title: 'Meditations, Book VIII, 6',
         url: 'https://example.com',
       },
+      {
+        title: 'How to Think Like a Roman Emperor',
+        author: 'Donald Robertson',
+        url: 'https://example.com/robertson',
+      },
     ],
   }),
 }));
@@ -35,34 +40,65 @@ describe('App', () => {
     onlineSpy.mockRestore();
   });
 
-  it('renders the meditation quote', () => {
+  it('renders the meditation quote on the intro screen', () => {
     render(<App />);
     expect(
       screen.getByText(/TODO LO QUE OÍMOS ES UNA OPINIÓN/)
     ).toBeInTheDocument();
   });
 
-  it('renders the author and era', () => {
+  it('does not show detail content on the intro screen', () => {
     render(<App />);
-    expect(screen.getByText('Marco Aurelio')).toBeInTheDocument();
-    expect(screen.getByText('Roma · 170 d. C.')).toBeInTheDocument();
+    expect(screen.queryByText('Test explanation.')).not.toBeInTheDocument();
+    expect(screen.queryByText('Roma · 170 d. C.')).not.toBeInTheDocument();
   });
 
-  it('renders the source reference', () => {
+  it('shows the detail screen after opening', async () => {
     render(<App />);
+
+    const openButton = screen.getByRole('button', { name: /Abrir meditación/i });
+    await act(async () => {
+      openButton.click();
+    });
+
+    expect(screen.getByText('Marco Aurelio')).toBeInTheDocument();
+    expect(screen.getByText('Roma · 170 d. C.')).toBeInTheDocument();
+    expect(screen.getByText(/Meditaciones · Libro VIII/)).toBeInTheDocument();
+    expect(screen.getByText('Test explanation.')).toBeInTheDocument();
+    expect(screen.getByText('Test context.')).toBeInTheDocument();
+  });
+
+  it('formats references as "Title, Author"', async () => {
+    render(<App />);
+
+    const openButton = screen.getByRole('button', { name: /Abrir meditación/i });
+    await act(async () => {
+      openButton.click();
+    });
+
+    expect(screen.getByText('Meditations, Book VIII, 6')).toBeInTheDocument();
     expect(
-      screen.getByText(/Meditaciones · Libro VIII/)
+      screen.getByText('How to Think Like a Roman Emperor, Donald Robertson')
     ).toBeInTheDocument();
   });
 
-  it('does not render detail content when collapsed', () => {
+  it('returns to the intro screen on Escape', async () => {
     render(<App />);
-    expect(screen.queryByText('Lectura filosófica')).not.toBeInTheDocument();
-  });
 
-  it('renders the background monogram', () => {
-    render(<App />);
-    expect(screen.getByText('M · A')).toBeInTheDocument();
+    const openButton = screen.getByRole('button', { name: /Abrir meditación/i });
+    await act(async () => {
+      openButton.click();
+    });
+    expect(screen.getByText('Test explanation.')).toBeInTheDocument();
+
+    await act(async () => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    });
+
+    expect(screen.queryByText('Test explanation.')).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/TODO LO QUE OÍMOS ES UNA OPINIÓN/)
+    ).toBeInTheDocument();
   });
 
   it('does not show offline banner when online', () => {
@@ -76,39 +112,5 @@ describe('App', () => {
     render(<App />);
     const banner = screen.getByRole('status');
     expect(banner).toHaveClass('visible');
-  });
-
-  it('shows detail content on expand', async () => {
-    render(<App />);
-
-    const hitbox = screen.getByRole('button', { name: /Abrir meditacion/i });
-    await act(async () => {
-      hitbox.click();
-    });
-
-    // Detail content should now be visible
-    expect(screen.getByText('Lectura filosófica')).toBeInTheDocument();
-    expect(screen.getByText('Test explanation.')).toBeInTheDocument();
-  });
-
-  it('closes on Escape key', async () => {
-    render(<App />);
-
-    const hitbox = screen.getByRole('button', { name: /Abrir meditacion/i });
-    await act(async () => {
-      hitbox.click();
-    });
-
-    // Should be expanded
-    expect(screen.getByText('Lectura filosófica')).toBeInTheDocument();
-
-    await act(async () => {
-      window.dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'Escape' })
-      );
-    });
-
-    // Detail content should be gone
-    expect(screen.queryByText('Lectura filosófica')).not.toBeInTheDocument();
   });
 });
